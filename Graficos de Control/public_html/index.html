@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TP4 – Gráficos de Control</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body { background: #0f1115; color: #e7e7e7; }
+    .nav-tabs .nav-link { color: #9fb3c8; }
+    .nav-tabs .nav-link.active { color: #0f1115; font-weight: 600; }
+    .card { background: #161a22; border: 1px solid #2a3240; }
+    .card-header { background: #0f1115; border-bottom: 1px solid #2a3240; }
+    canvas { max-height: 420px; }
+    .badge-sublabel { font-weight: 500; background:#1e2633; color:#b6c7e1; }
+    .footer-note { color:#a7b4c6; }
+  </style>
+</head>
+<body>
+  <div class="container py-4">
+    <header class="mb-4">
+      <h1 class="h3 mb-1">Trabajo Práctico N°4 — Gráficos de Control</h1>
+      <p class="mb-0 text-secondary">Tecnicatura Superior en Desarrollo de Software · Estadística y Probabilidades</p>
+    </header>
+
+    <!-- Tabs para cada caso -->
+    <ul class="nav nav-tabs" id="controlTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="tab-1" data-bs-toggle="tab" data-bs-target="#pane-1" type="button" role="tab" aria-controls="pane-1" aria-selected="true">Caso 1</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tab-2" data-bs-toggle="tab" data-bs-target="#pane-2" type="button" role="tab" aria-controls="pane-2" aria-selected="false">Caso 2</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tab-3" data-bs-toggle="tab" data-bs-target="#pane-3" type="button" role="tab" aria-controls="pane-3" aria-selected="false">Caso 3</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tab-4" data-bs-toggle="tab" data-bs-target="#pane-4" type="button" role="tab" aria-controls="pane-4" aria-selected="false">Caso 4</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tab-5" data-bs-toggle="tab" data-bs-target="#pane-5" type="button" role="tab" aria-controls="pane-5" aria-selected="false">Caso 5</button>
+      </li>
+    </ul>
+
+    <div class="tab-content pt-3" id="controlTabsContent">
+      <!-- Plantilla repetible por caso -->
+      <div class="tab-pane fade show active" id="pane-1" role="tabpanel" aria-labelledby="tab-1">
+        <div class="card">
+          <div class="card-header d-flex align-items-center justify-content-between">
+            <span><strong>Gráfico de control</strong> <span class="badge rounded-pill badge-sublabel ms-2">Caso 1</span></span>
+          </div>
+          <div class="card-body">
+            <canvas id="chart-1"></canvas>
+            <div id="alert-1" class="mt-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Caso 2 -->
+      <div class="tab-pane fade" id="pane-2" role="tabpanel" aria-labelledby="tab-2">
+        <div class="card">
+          <div class="card-header d-flex align-items-center justify-content-between">
+            <span><strong>Gráfico de control</strong> <span class="badge rounded-pill badge-sublabel ms-2">Caso 2</span></span>
+          </div>
+          <div class="card-body">
+            <canvas id="chart-2"></canvas>
+            <div id="alert-2" class="mt-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Caso 3 -->
+      <div class="tab-pane fade" id="pane-3" role="tabpanel" aria-labelledby="tab-3">
+        <div class="card">
+          <div class="card-header d-flex align-items-center justify-content-between">
+            <span><strong>Gráfico de control</strong> <span class="badge rounded-pill badge-sublabel ms-2">Caso 3</span></span>
+          </div>
+          <div class="card-body">
+            <canvas id="chart-3"></canvas>
+            <div id="alert-3" class="mt-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Caso 4 -->
+      <div class="tab-pane fade" id="pane-4" role="tabpanel" aria-labelledby="tab-4">
+        <div class="card">
+          <div class="card-header d-flex align-items-center justify-content-between">
+            <span><strong>Gráfico de control</strong> <span class="badge rounded-pill badge-sublabel ms-2">Caso 4</span></span>
+          </div>
+          <div class="card-body">
+            <canvas id="chart-4"></canvas>
+            <div id="alert-4" class="mt-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Caso 5 -->
+      <div class="tab-pane fade" id="pane-5" role="tabpanel" aria-labelledby="tab-5">
+        <div class="card">
+          <div class="card-header d-flex align-items-center justify-content-between">
+            <span><strong>Gráfico de control</strong> <span class="badge rounded-pill badge-sublabel ms-2">Caso 5</span></span>
+          </div>
+          <div class="card-body">
+            <canvas id="chart-5"></canvas>
+            <div id="alert-5" class="mt-3"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <footer class="mt-4 small text-secondary">
+       Autor: Matias Mestre · TP4 Estadística.
+    </footer>
+  </div>
+
+  <script>
+    const ENDPOINT = (n) => `https://apidemo.geoeducacion.com.ar/api/testing/control/${n}`;
+
+    const chartRefs = {}; 
+
+    function renderChart(canvasId, payload, caseNum) {
+      const ctx = document.getElementById(canvasId);
+      const { media, lsc, lic, valores } = payload;
+      const labels = valores.map(p => p.x);
+      const dataY = valores.map(p => p.y);
+
+      const horizLine = (value, label) => ({
+        label,
+        data: labels.map(() => value),
+        borderWidth: 1.5,
+        pointRadius: 0,
+        borderDash: [6, 6],
+        tension: 0,
+      });
+
+      if (chartRefs[canvasId]) { chartRefs[canvasId].destroy(); }
+
+      chartRefs[canvasId] = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Valor medido',
+              data: dataY,
+              borderWidth: 2,
+              pointRadius: 3,
+              fill: false,
+              tension: 0.2,
+            },
+            { ...horizLine(lic, 'LIC') },
+            { ...horizLine(media, 'Media') },
+            { ...horizLine(lsc, 'LSC') },
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: '#cfd8e3' } },
+            tooltip: { mode: 'nearest', intersect: false },
+          },
+          scales: {
+            x: {
+              ticks: { color: '#cfd8e3' },
+              grid: { color: 'rgba(255,255,255,0.06)' },
+              title: { display: true, text: 'Muestreo', color: '#cfd8e3' }
+            },
+            y: {
+              ticks: { color: '#cfd8e3' },
+              grid: { color: 'rgba(255,255,255,0.06)' },
+              title: { display: true, text: 'Valor', color: '#cfd8e3' }
+            }
+          }
+        }
+      });
+
+     
+      const anomaliesDetailed = dataY.map((v, i) => {
+        if (v > lsc || v < lic) {
+          return {
+            idx: i,
+            muestra: labels[i] ?? `#${i + 1}`,
+            valor: Number(v).toFixed(3),
+            limite: v > lsc ? '> LSC' : '< LIC'
+          };
+        }
+        return null;
+      }).filter(Boolean);
+
+      const alertDiv = document.getElementById(`alert-${caseNum}`);
+      if (anomaliesDetailed.length > 0) {
+        const items = anomaliesDetailed.map(a => `<li><strong>${a.muestra}</strong>: ${a.valor} (${a.limite})</li>`).join('');
+        alertDiv.innerHTML = `
+          <div class="alert alert-danger" role="alert">
+            <div class="fw-bold mb-1">Se detectaron ${anomaliesDetailed.length} anomalía(s) fuera de los límites de control:</div>
+            <ul class="mb-0">${items}</ul>
+          </div>`;
+      } else {
+        alertDiv.innerHTML = `<div class="alert alert-success" role="alert">No se detectaron anomalías en este caso.</div>`;
+      }
+    }
+
+    async function fetchAndDraw(caseNum) {
+      const res = await fetch(ENDPOINT(caseNum));
+      const json = await res.json();
+      const payload = json?.data?.[0];
+      if (!payload) throw new Error('Respuesta inválida');
+
+      renderChart(`chart-${caseNum}`, payload, caseNum);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      fetchAndDraw(1).catch(err => console.error(err));
+
+      const tabEl = document.getElementById('controlTabs');
+      tabEl.addEventListener('shown.bs.tab', (event) => {
+        const targetId = event.target.getAttribute('data-bs-target');
+        const caseNum = Number(targetId?.split('-').pop());
+        const canvasId = `chart-${caseNum}`;
+        if (!chartRefs[canvasId]) {
+          fetchAndDraw(caseNum).catch(err => console.error(err));
+        }
+      });
+    });
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
